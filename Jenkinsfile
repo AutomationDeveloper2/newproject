@@ -7,6 +7,7 @@ pipeline {
   }
 
   options { timestamps() }
+
   environment {
     NODE_ENV = 'test'
     CI = '1'
@@ -27,33 +28,14 @@ pipeline {
 
     stage('Install Playwright Browsers & Dependencies') {
       steps {
-        script {
-          def installCmd = 'npx playwright install --with-deps'
-          if (params.BROWSER != 'all') {
-            installCmd += " ${params.BROWSER}"
-          }
-          powershell installCmd
-        }
+        powershell 'npx playwright install --with-deps'
         powershell 'Copy-Item .env.example .env -ErrorAction SilentlyContinue'
       }
     }
 
     stage('Run Playwright Tests') {
       steps {
-        script {
-          def cmd = 'npx playwright test'
-          if (params.BROWSER != 'all') {
-            cmd += " --project=${params.BROWSER}"
-          }
-          if (params.TAG != 'ALL') {
-            cmd += " --grep '${params.TAG}'"
-          }
-          if (params.MODE == 'headed') {
-            cmd += ' --headed'
-          }
-          echo "Running: ${cmd}"
-          powershell cmd
-        }
+        powershell 'npx playwright test'
       }
     }
   }
@@ -80,9 +62,6 @@ pipeline {
           <p><b>Job:</b> ${env.JOB_NAME}</p>
           <p><b>Build:</b> #${env.BUILD_NUMBER}</p>
           <p><b>Status:</b> ${currentBuild.currentResult}</p>
-          <p><b>Tag:</b> ${params.TAG}</p>
-          <p><b>Browser:</b> ${params.BROWSER}</p>
-          <p><b>Mode:</b> ${params.MODE}</p>
           <p>
             <a href="${env.BUILD_URL}">Open Jenkins Build</a> |
             <a href="${env.BUILD_URL}Playwright_20HTML_20Report">Open Playwright HTML Report</a>
