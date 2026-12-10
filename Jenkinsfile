@@ -54,22 +54,7 @@ pipeline {
         reportFiles: 'index.html',
         reportName: 'Playwright HTML Report'
       ])
-
-      emailext(
-        subject: "Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
-        body: """
-          <h2>Playwright Test Execution Report</h2>
-          <p><b>Job:</b> ${env.JOB_NAME}</p>
-          <p><b>Build:</b> #${env.BUILD_NUMBER}</p>
-          <p><b>Status:</b> ${currentBuild.currentResult}</p>
-          <p>
-            <a href="${env.BUILD_URL}">Open Jenkins Build</a> |
-            <a href="${env.BUILD_URL}Playwright_20HTML_20Report">Open Playwright HTML Report</a>
-          </p>
-        """,
-        to: "amrutaraskonda2@gmail.com",
-        mimeType: "text/html"
-      )
+  
     }
 
     success {
